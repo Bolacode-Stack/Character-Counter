@@ -6,7 +6,7 @@ const contents = document.querySelector(".contents");
 const limitReached = document.querySelector(".limit-reached");
 const statsParagraph = document.querySelector(".stats-paragraph");
 
-function buildGraph(characters, values) {
+function buildGraph(characters, values)  {
   let graph = new Array();
   for (let item of characters) {
     for (let C = 0; C < item.length; C++) {
@@ -27,6 +27,10 @@ export function getCharacters() {
   characters.push(characterInput.value);
   return characters;
 }
+
+export function filterAndSort(object)  {
+  return object.filter(({ alphabet }) => alphabet !== undefined).sort((a, b) => (a.count < b.count ? 1 : -1));
+};
 
 function createButton(classes) {
   const button = document.createElement("button");
@@ -89,7 +93,7 @@ export function alphabetStats(object) {
       if (stats == brace.count) {
         clearInterval(timerID);
       }
-    }, 100);
+    }, 100); 
 
     progressBars.append(div, progress, letterStats);
 

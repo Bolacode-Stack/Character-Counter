@@ -6,6 +6,7 @@ import {
   buildGraph,
   alphabetStats,
   getCharacters,
+  filterAndSort
 } from "./alphabet.js";
 
 import Storage from "./storage.js";
@@ -119,8 +120,6 @@ class CharacterStats {
     }
   }
 
-  // y OU
-
   wordCount(event) {
     let count = 0,
       input = [],
@@ -226,9 +225,10 @@ class CharacterStats {
           let graph = buildGraph(getCharacters(), (character) => {
             if (character.match(regex)) return character;
           })
-            .filter(({ alphabet }) => alphabet !== undefined)
-            .sort((a, b) => (a.count < b.count ? 1 : -1));
-          alphabetStats(graph);
+          let Graph = filterAndSort(graph)
+
+          alphabetStats(Graph);
+          console.log(Graph)
         }
         const resetUI = document.querySelector(".reset");
         resetUI.addEventListener("click", () => {
@@ -245,9 +245,9 @@ class CharacterStats {
     let graph = buildGraph(inputText, (character) => {
       if (character.match(regex)) return character;
     })
-      .filter(({ alphabet }) => alphabet !== undefined)
-      .sort((a, b) => (a.count < b.count ? 1 : -1));
-    Storage.saveGraphToStorage(graph);
+    let Graph = filterAndSort(graph)
+    Storage.saveGraphToStorage(Graph);
+    console.log(Graph)
   }
 
   addGraphToDOM() {
