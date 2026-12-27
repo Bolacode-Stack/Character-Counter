@@ -22,7 +22,7 @@ function buildGraph(characters, values)  {
   return graph;
 }
 
-export function getCharacters() {
+export function getCharacters()  {
   let characters = [];
   characters.push(characterInput.value);
   return characters;
@@ -112,7 +112,7 @@ export function alphabetStats(object) {
   });
 }
 
-function toggleGraph() {
+function toggleGraph()  {
   if (parseInt(wrapper.style.height) !== wrapper.scrollHeight) {
     wrapper.style.height = wrapper.scrollHeight + "px";
     button.textContent = "See Less";

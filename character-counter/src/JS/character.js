@@ -225,10 +225,8 @@ class CharacterStats {
           let graph = buildGraph(getCharacters(), (character) => {
             if (character.match(regex)) return character;
           })
-          let Graph = filterAndSort(graph)
 
-          alphabetStats(Graph);
-          console.log(Graph)
+          alphabetStats(filterAndSort(graph));
         }
         const resetUI = document.querySelector(".reset");
         resetUI.addEventListener("click", () => {
@@ -245,9 +243,7 @@ class CharacterStats {
     let graph = buildGraph(inputText, (character) => {
       if (character.match(regex)) return character;
     })
-    let Graph = filterAndSort(graph)
-    Storage.saveGraphToStorage(Graph);
-    console.log(Graph)
+    Storage.saveGraphToStorage(filterAndSort(graph));
   }
 
   addGraphToDOM() {
@@ -255,7 +251,7 @@ class CharacterStats {
     return alphabetStats(newGraph);
   }
 
-  addTextToCharacterInput() {
+  addTextToCharacterInput()  {  
     let text = Storage.getTextFromStorage();
     for (let string of text) characterInput.value = string;
   }
